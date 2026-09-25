@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Той Invite — сайты-приглашения</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Той Invite">
+        <span class="brand-mark">TI</span>
+        <span>Той Invite</span>
+      </a>
+      <nav class="nav" aria-label="Главная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#steps">Как заказать</a>
+        <a href="#features">Возможности</a>
+      </nav>
+      <a class="header-cta" href="https://wa.me/996700000000">Заказать</a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Сайты-приглашения для важных событий</p>
+          <h1 id="hero-title">Выберите демо, а мы сделаем персональное приглашение под ваш праздник</h1>
+          <p class="hero-text">Свадьба, день рождения, кыз узатуу, юбилей и другие торжества. На сайте можно показать дату, адрес, программу, фото, музыку, таймер и кнопку ответа гостей.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#catalog">Смотреть варианты</a>
+            <a class="button secondary" href="#steps">Как заказать</a>
+          </div>
+          <div class="hero-stats" aria-label="Преимущества">
+            <span><strong>24 часа</strong> быстрый запуск</span>
+            <span><strong>от 3 000 сом</strong> понятная цена</span>
+            <span><strong>адаптивно</strong> телефон и компьютер</span>
+          </div>
+        </div>
+
+        <div class="hero-preview" aria-label="Превью сайта-приглашения">
+          <div class="slider" data-slider>
+            <article class="slide active" data-slide>
+              <div class="desktop-preview wedding">
+                <span class="preview-tag">Премиум</span>
+                <p class="script">Aidar & Aizhan</p>
+                <h2>12.10.2026</h2>
+                <p>Ресторан • Bishkek</p>
+              </div>
+              <div class="phone-preview wedding">
+                <p>Wedding Day</p>
+                <strong>A + A</strong>
+                <span>RSVP</span>
+              </div>
+            </article>
+            <article class="slide" data-slide>
+              <div class="desktop-preview birthday">
+                <span class="preview-tag">Хит</span>
+                <p class="script">Happy Birthday</p>
+                <h2>Амина 25</h2>
+                <p>Вечеринка • 19:00</p>
+              </div>
+              <div class="phone-preview birthday">
+                <p>Party</p>
+                <strong>25</strong>
+                <span>Join</span>
+              </div>
+            </article>
+            <article class="slide" data-slide>
+              <div class="desktop-preview uzatuu">
+                <span class="preview-tag">Акция</span>
+                <p class="script">Кыз узатуу</p>
+                <h2>Айсулуу</h2>
+                <p>Проводы невесты • 18:30</p>
+              </div>
+              <div class="phone-preview uzatuu">
+                <p>Invite</p>
+                <strong>Кыз узатуу</strong>
+                <span>Карта</span>
+              </div>
+            </article>
+          </div>
+          <div class="slider-controls" aria-label="Управление слайдером">
+            <button type="button" class="dot active" data-slide-to="0" aria-label="Слайд свадьба"></button>
+            <button type="button" class="dot" data-slide-to="1" aria-label="Слайд день рождения"></button>
+            <button type="button" class="dot" data-slide-to="2" aria-label="Слайд кыз узатуу"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features" aria-labelledby="features-title">
+        <div class="section-heading">
+          <p class="eyebrow">Почему это удобно</p>
+          <h2 id="features-title">Одна ссылка вместо долгих объяснений каждому гостю</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <span class="icon">₸</span>
+            <h3>Цена зависит от красоты</h3>
+            <p>У каждого демо будет своя стоимость: простое, с анимациями, премиум или индивидуальное.</p>
+          </article>
+          <article>
+            <span class="icon">↗</span>
+            <h3>Готовая ссылка</h3>
+            <p>Клиент получает сайт, который удобно отправить в WhatsApp, Telegram или Instagram.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <p class="eyebrow">Каталог демо</p>
+          <h2 id="catalog-title">Выберите стиль приглашения</h2>
+          <p>Откройте понравившийся пример, сравните стиль и цену, а затем отправьте заявку на персональное приглашение.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Категории приглашений">
+          <button class="tab active" type="button" data-filter="all">Все</button>
+          <button class="tab" type="button" data-filter="wedding">Свадьба</button>
+          <button class="tab" type="button" data-filter="birthday">День рождения</button>
+          <button class="tab" type="button" data-filter="uzatuu">Кыз узатуу</button>
+          <button class="tab" type="button" data-filter="anniversary">Юбилей</button>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="invite-card" data-category="wedding">
+            <div class="card-cover cover-wedding">
+              <span class="badge premium">Премиум</span>
+              <span class="cover-title">Elegant Wedding</span>
+            </div>
+            <div class="card-body">
+              <div>
+                <h3>Свадьба “Elegant”</h3>
+                <p>Музыка, таймер, карта, RSVP и фотогалерея.</p>
+              </div>
+              <div class="card-footer">
+                <strong>от 8 000 сом</strong>
+                <a href="#">Демо</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="invite-card" data-category="birthday">
+            <div class="card-cover cover-birthday">
+              <span class="badge hit">Хит</span>
+              <span class="cover-title">Birthday Party</span>
+            </div>
+            <div class="card-body">
+              <div>
+                <h3>День рождения “Party”</h3>
+                <p>Яркий дизайн, программа вечера и кнопка подтверждения.</p>
+              </div>
+              <div class="card-footer">
+                <strong>от 4 000 сом</strong>
+                <a href="#">Демо</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="invite-card" data-category="uzatuu">
+            <div class="card-cover cover-uzatuu">
+              <span class="badge sale">Акция</span>
+              <span class="cover-title">Кыз узатуу</span>
+            </div>
+            <div class="card-body">
+              <div>
+                <h3>Кыз узатуу “Аруу”</h3>
+                <p>Нежное приглашение с программой, адресом и фото семьи.</p>
+              </div>
+              <div class="card-footer">
+                <strong>от 5 000 сом</strong>
+                <a href="#">Демо</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="invite-card" data-category="anniversary">
+            <div class="card-cover cover-anniversary">
+              <span class="badge new">Новинка</span>
+              <span class="cover-title">Jubilee Night</span>
+            </div>
+            <div class="card-body">
+              <div>
+                <h3>Юбилей “Classic”</h3>
+                <p>Строгий стиль, расписание, карта и список важных деталей.</p>
+              </div>
+              <div class="card-footer">
+                <strong>от 4 500 сом</strong>
+                <a href="#">Демо</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="invite-card" data-category="wedding">
+            <div class="card-cover cover-modern">
+              <span class="badge top">Топ</span>
+              <span class="cover-title">Modern Love</span>
+            </div>
+            <div class="card-body">
+              <div>
+                <h3>Свадьба “Modern”</h3>
+                <p>Минималистичный экран, плавные анимации и акцент на фото.</p>
+              </div>
+              <div class="card-footer">
+                <strong>от 6 000 сом</strong>
+                <a href="#">Демо</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="invite-card" data-category="uzatuu">
+            <div class="card-cover cover-family">
+              <span class="badge premium">Премиум</span>
+              <span class="cover-title">Family Ceremony</span>
+            </div>
+            <div class="card-body">
+              <div>
+                <h3>Кыз узатуу “Салт”</h3>
+                <p>Теплый семейный стиль, музыка, таймер и отдельный блок пожеланий.</p>
+              </div>
+              <div class="card-footer">
+                <strong>от 7 000 сом</strong>
+                <a href="#">Демо</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="steps" id="steps" aria-labelledby="steps-title">
+        <div class="section-heading">
+          <p class="eyebrow">Как заказать</p>
+          <h2 id="steps-title">Клиенту нужно сделать всего четыре шага</h2>
+        </div>
+        <div class="step-list">
+          <article>
+            <span>01</span>
+            <h3>Выбрать демо</h3>
+            <p>Клиент открывает каталог и выбирает подходящий стиль.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Отправить данные</h3>
+            <p>Имена, дату, адрес, фото, музыку и текст приглашения.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Получить превью</h3>
+            <p>Мы собираем сайт и отправляем ссылку на проверку.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Опубликовать</h3>
+            <p>После правок клиент получает готовую ссылку для гостей.</p>
+          </article>
+        </div>
+        <div class="order-panel">
+          <div>
+            <h3>Хотите такой сайт для своего события?</h3>
+            <p>Напишите нам, и мы подберем демо под бюджет и формат праздника.</p>
+          </div>
+          <a class="button primary" href="https://wa.me/996700000000">Написать в WhatsApp</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Той Invite</span>
+      <span>Сайты-приглашения для свадеб, ДР, кыз узатуу и юбилеев</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

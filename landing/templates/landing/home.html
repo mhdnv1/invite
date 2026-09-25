@@ -1,0 +1,153 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ settings.brand_name }} — сайты-приглашения</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'landing/styles.css' %}">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="{{ settings.brand_name }}">
+        <span class="brand-mark">{{ settings.logo_text }}</span>
+        <span>{{ settings.brand_name }}</span>
+      </a>
+      <nav class="nav" aria-label="Главная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#steps">Как заказать</a>
+        <a href="#features">Возможности</a>
+      </nav>
+      <a class="header-cta" href="{{ settings.whatsapp_url }}">{{ settings.header_button_text }}</a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">{{ settings.hero_eyebrow }}</p>
+          <h1 id="hero-title">{{ settings.hero_title }}</h1>
+          <p class="hero-text">{{ settings.hero_description }}</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#catalog">{{ settings.primary_button_text }}</a>
+            <a class="button secondary" href="#steps">{{ settings.secondary_button_text }}</a>
+          </div>
+          <div class="hero-stats" aria-label="Преимущества">
+            <span><strong>{{ settings.stat_one_value }}</strong> {{ settings.stat_one_label }}</span>
+            <span><strong>{{ settings.stat_two_value }}</strong> {{ settings.stat_two_label }}</span>
+            <span><strong>{{ settings.stat_three_value }}</strong> {{ settings.stat_three_label }}</span>
+          </div>
+        </div>
+
+        <div class="hero-preview" aria-label="Превью сайта-приглашения">
+          <div class="slider" data-slider>
+            {% for slide in slides %}
+              <article class="slide{% if forloop.first %} active{% endif %}" data-slide>
+                <div class="desktop-preview {{ slide.theme }}">
+                  {% if slide.badge %}<span class="preview-tag">{{ slide.badge }}</span>{% endif %}
+                  <p class="script">{{ slide.desktop_subtitle }}</p>
+                  <h2>{{ slide.desktop_title }}</h2>
+                  <p>{{ slide.desktop_description }}</p>
+                </div>
+                <div class="phone-preview {{ slide.theme }}">
+                  <p>{{ slide.phone_label }}</p>
+                  <strong>{{ slide.phone_title }}</strong>
+                  <span>{{ slide.phone_button }}</span>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+          <div class="slider-controls" aria-label="Управление слайдером">
+            {% for slide in slides %}
+              <button type="button" class="dot{% if forloop.first %} active{% endif %}" data-slide-to="{{ forloop.counter0 }}" aria-label="Слайд {{ slide.desktop_title }}"></button>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features" aria-labelledby="features-title">
+        <div class="section-heading">
+          <p class="eyebrow">{{ settings.features_eyebrow }}</p>
+          <h2 id="features-title">{{ settings.features_title }}</h2>
+        </div>
+        <div class="feature-grid">
+          {% for feature in features %}
+            <article>
+              <span class="icon">{{ feature.icon }}</span>
+              <h3>{{ feature.title }}</h3>
+              <p>{{ feature.description }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <p class="eyebrow">{{ settings.catalog_eyebrow }}</p>
+          <h2 id="catalog-title">{{ settings.catalog_title }}</h2>
+          <p>{{ settings.catalog_description }}</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Категории приглашений">
+          <button class="tab active" type="button" data-filter="all">Все</button>
+          {% for category in categories %}
+            <button class="tab" type="button" data-filter="{{ category.slug }}">{{ category.name }}</button>
+          {% endfor %}
+        </div>
+
+        <div class="catalog-grid">
+          {% for card in cards %}
+            <article class="invite-card" data-category="{{ card.category.slug }}">
+              <div class="card-cover {{ card.cover_class }}">
+                {% if card.badge %}<span class="badge {{ card.badge_style }}">{{ card.badge }}</span>{% endif %}
+                <span class="cover-title">{{ card.cover_title }}</span>
+              </div>
+              <div class="card-body">
+                <div>
+                  <h3>{{ card.title }}</h3>
+                  <p>{{ card.description }}</p>
+                </div>
+                <div class="card-footer">
+                  <strong>{{ card.display_price }}</strong>
+                  <a href="{{ card.safe_demo_url }}">Демо</a>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="steps" id="steps" aria-labelledby="steps-title">
+        <div class="section-heading">
+          <p class="eyebrow">{{ settings.steps_eyebrow }}</p>
+          <h2 id="steps-title">{{ settings.steps_title }}</h2>
+        </div>
+        <div class="step-list">
+          {% for step in steps %}
+            <article>
+              <span>{{ step.number }}</span>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.description }}</p>
+            </article>
+          {% endfor %}
+        </div>
+        <div class="order-panel">
+          <div>
+            <h3>{{ settings.order_title }}</h3>
+            <p>{{ settings.order_description }}</p>
+          </div>
+          <a class="button primary" href="{{ settings.whatsapp_url }}">{{ settings.order_button_text }}</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>{{ settings.footer_brand }}</span>
+      <span>{{ settings.footer_description }}</span>
+    </footer>
+
+    <script src="{% static 'landing/script.js' %}"></script>
+  </body>
+</html>
