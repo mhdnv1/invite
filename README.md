@@ -60,3 +60,4 @@ DATABASE_URL='postgresql://USER:PASSWORD@HOST/DBNAME' DJANGO_DEBUG=0 .venv/bin/p
 DATABASE_URL='postgresql://USER:PASSWORD@HOST/DBNAME' DJANGO_DEBUG=0 .venv/bin/python manage.py seed_content
 DATABASE_URL='postgresql://USER:PASSWORD@HOST/DBNAME' DJANGO_DEBUG=0 .venv/bin/python manage.py createsuperuser
 ```
+update
