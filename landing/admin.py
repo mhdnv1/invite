@@ -70,7 +70,7 @@ class InvitationCardAdmin(admin.ModelAdmin):
     list_display = ("title", "category", "price", "badge", "theme", "order", "is_published")
     list_editable = ("price", "badge", "order", "is_published")
     list_filter = ("category", "badge_style", "theme", "is_published")
-    search_fields = ("title", "description", "cover_title", "price")
+    search_fields = ("title", "description", "cover_title", "price", "demo_url", "preview_image_url")
 
 
 @admin.register(OrderStep)

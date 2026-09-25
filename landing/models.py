@@ -161,6 +161,7 @@ class InvitationCard(models.Model):
     description = models.TextField("Описание")
     price = models.CharField("Цена", max_length=60, default="от 3 000 сом")
     demo_url = models.URLField("Ссылка на демо", blank=True)
+    preview_image_url = models.URLField("Ссылка на картинку превью", blank=True)
     cover_title = models.CharField("Текст на обложке", max_length=80)
     badge = models.CharField("Бейдж", max_length=40, blank=True)
     badge_style = models.CharField("Стиль бейджа", max_length=20, choices=BADGE_STYLE_CHOICES, default="premium")

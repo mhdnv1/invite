@@ -101,6 +101,24 @@
           {% for card in cards %}
             <article class="invite-card" data-category="{{ card.category.slug }}">
               <div class="card-cover {{ card.cover_class }}">
+                <div class="demo-preview" aria-hidden="true">
+                  <div class="demo-browser-bar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="demo-screen">
+                    {% if card.preview_image_url %}
+                      <img src="{{ card.preview_image_url }}" alt="">
+                    {% elif card.demo_url %}
+                      <iframe src="{{ card.demo_url }}" title="" loading="lazy" tabindex="-1"></iframe>
+                    {% else %}
+                      <div class="demo-fallback">
+                        <span>{{ card.cover_title }}</span>
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
                 {% if card.badge %}<span class="badge {{ card.badge_style }}">{{ card.badge }}</span>{% endif %}
                 <span class="cover-title">{{ card.cover_title }}</span>
               </div>
