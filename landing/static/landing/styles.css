@@ -631,6 +631,31 @@ h1 {
   font-weight: 900;
 }
 
+.ad-section {
+  max-width: 1120px;
+  min-height: 120px;
+  margin: 0 auto;
+  padding: 18px 28px;
+}
+
+.ad-section > span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.ad-section .adsbygoogle {
+  min-height: 90px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.54);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+
 .order-panel {
   justify-content: space-between;
   gap: 24px;
@@ -689,6 +714,7 @@ h1 {
   .hero,
   .features,
   .catalog-section,
+  .ad-section,
   .steps {
     padding-left: 18px;
     padding-right: 18px;

@@ -75,3 +75,6 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 ADMIN_SITE_HEADER = "Той Invite"
 ADMIN_SITE_TITLE = "Той Invite"
 ADMIN_INDEX_TITLE = "Управление лендингом"
+
+GOOGLE_ADSENSE_CLIENT = os.environ.get("GOOGLE_ADSENSE_CLIENT", "")
+GOOGLE_ADSENSE_SLOT = os.environ.get("GOOGLE_ADSENSE_SLOT", "")

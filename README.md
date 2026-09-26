@@ -53,6 +53,25 @@ DJANGO_ALLOWED_HOSTS=.vercel.app,ваш-домен.kg
 DATABASE_URL=postgresql://USER:PASSWORD@HOST/DBNAME
 ```
 
+### Реклама Google AdSense
+
+После одобрения сайта в AdSense добавьте в Vercel:
+
+```text
+GOOGLE_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXX
+GOOGLE_ADSENSE_SLOT=1234567890
+```
+
+Для автоматизированных объявлений достаточно `GOOGLE_ADSENSE_CLIENT`. `GOOGLE_ADSENSE_SLOT` нужен только если вы создаете отдельный ручной рекламный блок. Если `GOOGLE_ADSENSE_CLIENT` не задан, код AdSense не подключается.
+
+Для сайта `kel-toy.vercel.app` сейчас используйте:
+
+```text
+GOOGLE_ADSENSE_CLIENT=ca-pub-7306515532235169
+```
+
+После деплоя `/ads.txt` будет доступен по адресу `https://kel-toy.vercel.app/ads.txt`.
+
 5. После первого деплоя выполнить миграции на production-базе локально:
 
 ```bash
